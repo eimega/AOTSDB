@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DM search | Ashes of the Sundered</title>
+  <meta name="claude:search" content="A search page for a Dungeon Master's campaign screen. You type in a box and a list of links filters as you go, with filter buttons for campaign pages, DM notes, tools, rules and sourcebooks. Dark night-blue page under a moonlit fortress banner, with a raven emblem, gold accents and a gothic title. It reads its list of links from a JSON file.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="DM search for Ashes of the Sundered.">
+  <link rel="icon" href="images/emblem.png" type="image/png">
+  <!-- Title font: Darkcastle if it's installed on this computer, otherwise Cormorant Garamond from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="banner">
+    <div class="wrap">
+      <nav class="topbar">
+        <a class="emblem" href="https://eimega.com/dm" title="Back to the DM screen"><img src="images/emblem.png" alt="Raven crest" width="56" height="56"></a>
+        <a class="back" href="https://eimega.com/dm">Back to the DM screen</a>
+      </nav>
+      <p class="subtitle">The DM Screen</p>
+      <h1>Ashes of the Sundered</h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="h2row">
+      <h2>Search</h2>
+      <span class="pill">DM only</span>
+    </div>
+    <p class="lede">Campaign pages, your notes, rules and sourcebooks.</p>
+
+    <form class="search" role="search" onsubmit="return false">
+      <label class="visually-hidden" for="q">Search</label>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+      <input id="q" type="search" placeholder="Try grappled, Corvane, festivals…" autocomplete="off" spellcheck="false" autofocus>
+      <kbd title="Press / to search">/</kbd>
+    </form>
+
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="results" id="results"></ul>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>Ashes of the Sundered</span>
+    <span>Rules and sourcebooks link to D&amp;D Beyond.</span>
+  </footer>
+
+  <script src="js/search.js"></script>
+</body>
+</html>

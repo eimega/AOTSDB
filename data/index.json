@@ -1,0 +1,180 @@
+[
+  {
+    "title": "The DM Screen",
+    "type": "campaign",
+    "tags": ["dm screen", "dm", "ashes of the sundered", "aots", "etharis", "timeline", "calendar", "festivals", "artifacts", "villain"],
+    "description": "Your password-protected DM site on eimega.com.",
+    "url": "https://eimega.com/dm"
+  },
+  {
+    "title": "Glenfarian Dunier: backstory outline",
+    "type": "dm notes",
+    "tags": ["glenfarian", "corvane", "villain", "backstory", "leopold", "artifacts", "astral sea", "tower"],
+    "description": "Claude Doc, DM only: the villain's ten story beats. Opens only for you.",
+    "url": "https://claude.ai/artifact/7DeFb51rB5EtzWmuUA1NAf"
+  },
+  {
+    "title": "Glenfarian Dunier: Spellblade Campaign Arc",
+    "type": "dm notes",
+    "tags": ["glenfarian", "spellblade", "campaign arc", "villain", "google doc"],
+    "description": "Your original campaign arc, in Google Docs.",
+    "url": "https://docs.google.com/document/d/1sqge_YRtmHA-VKcenc4bAPd8kXfxiHUon2W-VZofuHs/edit"
+  },
+  {
+    "title": "Session zero notes",
+    "type": "campaign",
+    "tags": ["session zero", "table rules", "attunement", "2024 rules", "somatic", "players"],
+    "description": "Claude Doc for the players: table rules and the attunement warning. Opens only for you unless you share it.",
+    "url": "https://claude.ai/artifact/MreeDDDfycS1KYCZQrDvTq"
+  },
+  {
+    "title": "Etharis date tool",
+    "type": "tool",
+    "tags": ["date", "calendar", "in-game date", "festivals", "frostmond", "n.g.", "time"],
+    "description": "Move the in-game date by day, week or month and copy it for the date badge. Opens only for you.",
+    "url": "https://claude.ai/artifact/Qwzi863DB4vQbQGRsGEZiv"
+  },
+  {
+    "title": "Ashes of the Sundered: Player's Guide",
+    "type": "campaign",
+    "tags": ["aots", "player guide", "players", "etharis", "timeline", "calendar", "festivals"],
+    "description": "The player-facing guide on eimega.com. No twists.",
+    "url": "https://eimega.com/aots"
+  },
+  {
+    "title": "D&D Beyond Basic Rules (2024)",
+    "type": "rules",
+    "tags": ["free", "basic rules", "2024", "srd", "core rules"],
+    "description": "The free 2024 rules on D&D Beyond: players, DMs and monsters.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024"
+  },
+  {
+    "title": "Rules Glossary",
+    "type": "rules",
+    "tags": ["free", "conditions", "actions", "dash", "dodge", "help", "hide", "blinded", "grappled", "prone", "2024"],
+    "description": "Every rules term from Ability Check to Weapon Attack, with actions and conditions.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary"
+  },
+  {
+    "title": "Playing the Game",
+    "type": "rules",
+    "tags": ["free", "combat", "d20 tests", "advantage", "exploration", "social", "2024"],
+    "description": "How checks, combat, exploration and social play work.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game"
+  },
+  {
+    "title": "Character Creation",
+    "type": "rules",
+    "tags": ["free", "new character", "ability scores", "level up", "2024"],
+    "description": "Step by step: build a character and level them up.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character"
+  },
+  {
+    "title": "Character Classes",
+    "type": "rules",
+    "tags": ["free", "classes", "subclasses", "fighter", "wizard", "rogue", "cleric", "2024"],
+    "description": "The classes and their features in the free rules.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes"
+  },
+  {
+    "title": "Character Origins",
+    "type": "rules",
+    "tags": ["free", "backgrounds", "species", "origin feat", "2024"],
+    "description": "Backgrounds and species.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/character-origins"
+  },
+  {
+    "title": "Feats",
+    "type": "rules",
+    "tags": ["free", "feats", "origin feats", "general feats", "2024"],
+    "description": "Feats from the free rules.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/feats"
+  },
+  {
+    "title": "Equipment",
+    "type": "rules",
+    "tags": ["free", "weapons", "armor", "weapon mastery", "gear", "tools", "2024"],
+    "description": "Weapons, armor, weapon mastery, tools and adventuring gear.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/equipment"
+  },
+  {
+    "title": "Spell Descriptions",
+    "type": "rules",
+    "tags": ["free", "spells", "magic", "cantrips", "2024"],
+    "description": "Every spell in the free rules, A to Z.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions"
+  },
+  {
+    "title": "Magic Items A–Z",
+    "type": "rules",
+    "tags": ["free", "magic items", "attunement", "treasure", "2024"],
+    "description": "Magic items from the free rules.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/magic-items-a-z"
+  },
+  {
+    "title": "Creature Stat Blocks",
+    "type": "rules",
+    "tags": ["free", "monsters", "creatures", "stat blocks", "wild shape", "familiar", "2024"],
+    "description": "Stat blocks from Aboleth to Ogre Zombie.",
+    "url": "https://www.dndbeyond.com/sources/dnd/br-2024/creature-stat-blocks"
+  },
+  {
+    "title": "Spell list",
+    "type": "rules",
+    "tags": ["spells", "filter", "school", "level", "class"],
+    "description": "Browse and filter every spell on D&D Beyond.",
+    "url": "https://dndbeyond.com/spells",
+    "suggest": true
+  },
+  {
+    "title": "Monster list",
+    "type": "rules",
+    "tags": ["monsters", "creatures", "challenge rating", "cr", "filter"],
+    "description": "Browse and filter every monster on D&D Beyond.",
+    "url": "https://dndbeyond.com/monsters",
+    "suggest": true
+  },
+  {
+    "title": "Magic item list",
+    "type": "rules",
+    "tags": ["magic items", "rarity", "attunement", "filter"],
+    "description": "Browse and filter every magic item on D&D Beyond.",
+    "url": "https://www.dndbeyond.com/magic-items",
+    "suggest": true
+  },
+  {
+    "title": "Player's Handbook (2024)",
+    "type": "sourcebook",
+    "tags": ["phb", "2024", "5.5e", "core rulebook", "classes", "spells"],
+    "description": "The 2024 Player's Handbook on D&D Beyond. Full text needs the book on your account.",
+    "url": "https://www.dndbeyond.com/sources/dnd/phb-2024"
+  },
+  {
+    "title": "Dungeon Master's Guide (2024)",
+    "type": "sourcebook",
+    "tags": ["dmg", "2024", "5.5e", "core rulebook", "treasure", "bastions"],
+    "description": "The 2024 Dungeon Master's Guide on D&D Beyond.",
+    "url": "https://www.dndbeyond.com/sources/dnd/dmg-2024"
+  },
+  {
+    "title": "Monster Manual (2024)",
+    "type": "sourcebook",
+    "tags": ["mm", "2024", "5.5e", "core rulebook", "monsters", "stat blocks"],
+    "description": "The 2024 Monster Manual on D&D Beyond.",
+    "url": "https://www.dndbeyond.com/sources/dnd/mm-2024"
+  },
+  {
+    "title": "Grim Hollow: Player's Guide",
+    "type": "sourcebook",
+    "tags": ["grim hollow", "etharis", "subclasses", "transformations", "mutations", "dark fantasy"],
+    "description": "Dark fantasy character options for Etharis, on D&D Beyond.",
+    "url": "https://www.dndbeyond.com/sources/dnd/ghpg"
+  },
+  {
+    "title": "Grim Hollow: Campaign Guide",
+    "type": "sourcebook",
+    "tags": ["grim hollow", "etharis", "setting", "lore", "dark fantasy"],
+    "description": "The Etharis setting book, on the D&D Beyond store.",
+    "url": "https://marketplace.dndbeyond.com/root/DBZSJI3GV"
+  }
+]
