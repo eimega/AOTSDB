@@ -96,8 +96,13 @@ Rules for the file:
   - type can be anything (campaign, dm notes, tool, rules, sourcebook,
     homebrew, npc, player sheet...). A filter button appears for each type
     by itself.
-  - Optional: "suggest": true shows that entry when a search finds nothing.
-    The spell, monster and magic item lists on D&D Beyond have it now.
+  - Optional: "search" is an address with {q} where your search words go,
+    so the link opens that site already searching. Example:
+      "search": "https://www.dndbeyond.com/spells?filter-search={q}"
+  - Optional: "suggest": true shows that entry when your list has no match.
+    D&D Beyond search, and the spell, monster and magic item lists, have
+    both now. When nothing in your list matches, pressing Enter opens
+    D&D Beyond's search for your words.
 If you break the file, the page says it couldn't load the list. The usual
 cause is a missing or extra comma. Pasting the file into jsonlint.com shows
 where.

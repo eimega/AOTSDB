@@ -119,11 +119,21 @@
     "url": "https://www.dndbeyond.com/sources/dnd/br-2024/creature-stat-blocks"
   },
   {
+    "title": "D&D Beyond search",
+    "type": "rules",
+    "tags": ["search", "everything", "dndbeyond"],
+    "description": "Searches all of D&D Beyond: spells, monsters, items, rules and books.",
+    "url": "https://www.dndbeyond.com/en",
+    "search": "https://www.dndbeyond.com/search?q={q}",
+    "suggest": true
+  },
+  {
     "title": "Spell list",
     "type": "rules",
     "tags": ["spells", "filter", "school", "level", "class"],
     "description": "Browse and filter every spell on D&D Beyond.",
     "url": "https://dndbeyond.com/spells",
+    "search": "https://www.dndbeyond.com/spells?filter-search={q}",
     "suggest": true
   },
   {
@@ -132,6 +142,7 @@
     "tags": ["monsters", "creatures", "challenge rating", "cr", "filter"],
     "description": "Browse and filter every monster on D&D Beyond.",
     "url": "https://dndbeyond.com/monsters",
+    "search": "https://www.dndbeyond.com/monsters?filter-search={q}",
     "suggest": true
   },
   {
@@ -140,6 +151,7 @@
     "tags": ["magic items", "rarity", "attunement", "filter"],
     "description": "Browse and filter every magic item on D&D Beyond.",
     "url": "https://www.dndbeyond.com/magic-items",
+    "search": "https://www.dndbeyond.com/magic-items?filter-search={q}",
     "suggest": true
   },
   {

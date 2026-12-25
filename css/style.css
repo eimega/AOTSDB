@@ -148,3 +148,8 @@ h2 { font-weight: 700; font-size: 44px; line-height: 1.05; }
   .result h3 { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* "Not it?" row and rows that open D&D Beyond already searching */
+.further { margin-top: 10px; font-size: 16px; color: var(--muted); }
+.result.searching a { border: 1px dashed var(--line); }
+.result.searching a:hover, .result.searching a:focus-visible { border-style: solid; }

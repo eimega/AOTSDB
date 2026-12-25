@@ -54,6 +54,8 @@
       description: String(e.description || ""),
       url: e.url.trim(),
       suggest: e.suggest === true,
+      // optional "search": an address with {q} where the search words go
+      search: typeof e.search === "string" && /^https:\/\//i.test(e.search) && e.search.includes("{q}") ? e.search : "",
       _title: norm(e.title),
       _type: norm(type),
       _tags: tags.map(norm).join(" | "),
@@ -126,34 +128,47 @@
     updateUrl();
     resultsEl.textContent = "";
 
+    const raw = input.value.trim();
+    const fallback = items.filter((it) => it.suggest);
+
     if (!list.length) {
       countEl.textContent = "";
       if (!terms.length) { showMessage("Nothing here yet."); return; }
-      const fallback = items.filter((it) => it.suggest);
-      showMessage("Nothing matches \u201c" + input.value.trim() + "\u201d here." +
-        (fallback.length ? " These full lists may have it:" : " Try fewer words, or pick All."));
-      fallback.forEach((it) => resultsEl.appendChild(card(it, [])));
+      if (!fallback.length) { showMessage("Nothing matches \u201c" + raw + "\u201d. Try fewer words, or pick All."); return; }
+      showMessage("Nothing in your list for \u201c" + raw + "\u201d. Press Enter to search D&D Beyond, or pick one:");
+      fallback.forEach((it) => resultsEl.appendChild(card(it, [], raw)));
       return;
     }
 
     countEl.textContent = list.length === 1 ? "1 result" : list.length + " results";
     const frag = document.createDocumentFragment();
-    list.forEach((it) => frag.appendChild(card(it, terms)));
+    // after your own results, one row to look further on D&D Beyond
+    const further = terms.length ? fallback.find((it) => it.search) : null;
+    list.forEach((it) => frag.appendChild(card(it, terms, it === further ? raw : "")));
+    if (further && !list.includes(further)) {
+      const label = document.createElement("li");
+      label.className = "further";
+      label.textContent = "Not it?";
+      frag.append(label, card(further, [], raw));
+    }
     resultsEl.appendChild(frag);
   }
 
-  function card(it, terms) {
+  // q given: a "search" entry opens already searching for those words
+  function card(it, terms, q) {
+    const searching = Boolean(q && it.search);
+    const href = searching ? it.search.split("{q}").join(encodeURIComponent(q)) : it.url;
     const li = document.createElement("li");
-    li.className = "result";
+    li.className = "result" + (searching ? " searching" : "");
     const a = document.createElement("a");
-    a.href = it.url;
+    a.href = href;
     a.target = "_blank";
     a.rel = "noopener";
 
     const top = document.createElement("div");
     top.className = "top";
     const h = document.createElement("h3");
-    highlight(h, it.title, terms);
+    highlight(h, searching ? it.title + " for \u201c" + q + "\u201d" : it.title, terms);
     const badge = document.createElement("span");
     badge.className = "badge";
     badge.textContent = pretty(it.type);
@@ -169,8 +184,8 @@
     const host = document.createElement("div");
     host.className = "host";
     try {
-      const u = new URL(it.url);
-      host.textContent = u.hostname.replace(/^www\./, "") + (u.pathname !== "/" ? u.pathname : "");
+      const u = new URL(href);
+      host.textContent = u.hostname.replace(/^www\./, "") + (u.pathname !== "/" ? u.pathname : "") + (searching ? decodeURIComponent(u.search) : "");
     } catch (e) {
       host.textContent = it.url;
     }
