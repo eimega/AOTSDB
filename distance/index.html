@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etharis distance tool</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A map measuring tool for a fantasy campaign map. Press and drag on the map to draw a circle, and the page shows the radius in miles and how many days it takes to travel at different paces and over rough ground. Dark page with gold accents, zoom and pan, like a DM's ruler or travel calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e11;--panel:#16171c;--line:#2b2c33;--ink:#ece6d6;--mute:#a59f90;--gold:#a2822e;--goldhi:#d4ad4a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;font-weight:300;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+h1{font:600 30px/1.05 "Cormorant Garamond",Georgia,serif;margin:0;color:var(--goldhi);margin-inline-end:auto}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111;font-weight:500}
+main{flex:1;display:flex;min-height:0}
+#view{position:relative;flex:1;overflow:hidden;background:#0a0b0d;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#view.pan{cursor:grab}#view.panning{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#stage img{display:block;width:2670px;height:4096px;pointer-events:none;-webkit-user-drag:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tag{position:absolute;pointer-events:none;background:rgba(13,14,17,.88);border:1px solid var(--gold);border-radius:6px;padding:2px 8px;font-weight:500;font-size:15px;white-space:nowrap;color:var(--goldhi);transform:translate(10px,-50%)}
+#scale{position:absolute;left:14px;bottom:14px;pointer-events:none;font-size:13px;color:var(--ink);text-shadow:0 1px 2px #000}
+#scale div{height:6px;border:2px solid var(--ink);border-top:0;margin-top:2px;box-shadow:0 1px 2px #000}
+#hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(13,14,17,.85);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14px;color:var(--mute);pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+aside{width:330px;flex:none;border-inline-start:1px solid var(--line);padding:16px 18px;overflow-y:auto;background:var(--panel)}
+.big{font:600 52px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--goldhi)}
+.big small{font:400 18px Jost,sans-serif;color:var(--mute);margin-inline-start:6px}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 16px}
+h2{font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:18px 0 8px;border-bottom:1px solid var(--gold);padding-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:end;font-weight:500;white-space:nowrap;padding-inline-start:10px}
+td span{display:block;color:var(--mute);font-size:13px}
+label{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+input{font:inherit;font-size:16px;width:110px;min-height:44px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;margin-top:4px}
+p.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:820px){
+ body{overflow:auto;height:auto}
+ main{flex-direction:column}
+ #view{flex:none;height:72vh}
+ aside{width:auto;border-inline-start:0;border-top:1px solid var(--line)}
+ h1{font-size:26px}
+ .big{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Etharis distance tool</h1>
+ <div class="tools" role="toolbar" aria-label="Map tools">
+  <button id="bMeasure" aria-pressed="true">Measure</button>
+  <button id="bPan" aria-pressed="false">Pan</button>
+  <button id="bIn" aria-label="Zoom in">+</button>
+  <button id="bOut" aria-label="Zoom out">−</button>
+  <button id="bFit">Fit map</button>
+  <button id="bClear">Clear</button>
+ </div>
+</header>
+<main>
+ <div id="view" aria-label="Map of Etharis. Press and drag to measure a radius.">
+  <div id="stage"><img id="map" src="etharis-map.webp" alt="Map of Etharis with place names" draggable="false"></div>
+  <svg id="ov" aria-hidden="true"></svg>
+  <div id="tag" hidden></div>
+  <div id="scale"><span id="scaleTxt"></span><div id="scaleBar"></div></div>
+  <div id="hint">Press and drag from a point to draw a radius</div>
+ </div>
+ <aside>
+  <div class="big" id="rMi">0<small>miles</small></div>
+  <div class="sub" id="rSub">Radius. Drag on the map to measure.</div>
+  <h2>Travel time</h2>
+  <table><tbody id="travel"></tbody></table>
+  <p class="note">Days are full travel days of about 8 hours. Rough ground means forest, hills, swamp or snow, at half speed. An Etharis week is 10 days.</p>
+  <h2>Map scale</h2>
+  <label for="span">Land from northern ice to southern tip (miles)</label>
+  <input id="span" type="number" min="50" max="20000" step="50" value="1600">
+  <p class="note" id="scaleNote"></p>
+ </aside>
+</main>
+<script>
+{
+const W=2670,H=4096;
+// Land runs from the top of the northern ice (y 340) to the southern tip (y 3763) on the 2670 × 4096 map.
+const LAND_TOP=340,LAND_BOT=3763,LAND_PX=LAND_BOT-LAND_TOP;
+const $=i=>document.getElementById(i);
+const view=$('view'),stage=$('stage'),ov=$('ov'),tag=$('tag'),spanIn=$('span');
+const paces=[
+ {n:'Normal pace, road',d:'24 miles a day',v:24},
+ {n:'Slow pace, road',d:'18 miles a day, can use Stealth',v:18},
+ {n:'Fast pace, road',d:'30 miles a day',v:30},
+ {n:'Rough ground, normal',d:'12 miles a day',v:12},
+ {n:'Rough ground, slow',d:'9 miles a day',v:9},
+ {n:'Horse or cart, road',d:'about 35 miles a day (30 to 40)',v:35}
+];
+let spanMi=1600;
+try{const s=+localStorage.getItem('etharis-span');if(s>=50)spanMi=s}catch(e){}
+spanIn.value=spanMi;
+const mpp=()=>spanMi/LAND_PX;
+
+let s=1,tx=0,ty=0,mode='measure',circ=null,drag=null;
+const pts=new Map();let pinch=null;
+
+const fmt=(x,d=0)=>x.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+const toImg=(cx,cy)=>{const r=view.getBoundingClientRect();return{x:(cx-r.left-tx)/s,y:(cy-r.top-ty)/s}};
+const toScr=(x,y)=>({x:x*s+tx,y:y*s+ty});
+
+function apply(){
+ stage.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+ drawOverlay();drawScale();
+}
+function fit(){
+ const r=view.getBoundingClientRect();
+ s=Math.min(r.width/W,r.height/H)*0.98;
+ tx=(r.width-W*s)/2;ty=(r.height-H*s)/2;apply();
+}
+function zoomAt(f,cx,cy){
+ const ns=Math.min(4,Math.max(0.05,s*f));f=ns/s;
+ tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;s=ns;apply();
+}
+function zoomCenter(f){const r=view.getBoundingClientRect();zoomAt(f,r.width/2,r.height/2)}
+
+function drawScale(){
+ const mPerScr=mpp()/s,target=120*mPerScr;
+ const p=10**Math.floor(Math.log10(target)),n=[1,2,5,10].map(k=>k*p).filter(v=>v<=target*1.4).pop()||p;
+ $('scaleBar').style.width=(n/mPerScr)+'px';
+ $('scaleTxt').textContent=fmt(n)+' miles';
+}
+
+function drawOverlay(){
+ if(!circ){ov.innerHTML='';tag.hidden=true;return}
+ const c=toScr(circ.x,circ.y),e=toScr(circ.ex,circ.ey),rr=Math.hypot(e.x-c.x,e.y-c.y);
+ ov.innerHTML=`<circle cx="${c.x}" cy="${c.y}" r="${rr}" fill="rgba(162,130,46,.16)" stroke="#d4ad4a" stroke-width="2.5"/>
+ <circle cx="${c.x}" cy="${c.y}" r="${rr}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1" stroke-dasharray="6 6"/>
+ <line x1="${c.x}" y1="${c.y}" x2="${e.x}" y2="${e.y}" stroke="#ece6d6" stroke-width="2" stroke-dasharray="7 5"/>
+ <circle cx="${c.x}" cy="${c.y}" r="7" fill="#d4ad4a" stroke="#111" stroke-width="2"/>
+ <circle cx="${e.x}" cy="${e.y}" r="9" fill="#ece6d6" stroke="#a2822e" stroke-width="3"/>`;
+ tag.hidden=false;tag.style.left=e.x+'px';tag.style.top=e.y+'px';
+ tag.textContent=fmt(radiusMi())+' mi';
+}
+const radiusMi=()=>circ?Math.hypot(circ.ex-circ.x,circ.ey-circ.y)*mpp():0;
+
+function panel(){
+ const mi=radiusMi();
+ $('rMi').innerHTML=fmt(mi)+'<small>miles</small>';
+ $('rSub').textContent=circ?`Radius. Across the whole circle: ${fmt(mi*2)} miles.`:'Radius. Drag on the map to measure.';
+ $('travel').innerHTML=paces.map(p=>{
+  const d=mi/p.v;
+  return `<tr><td>${p.n}<span>${p.d}</span></td><td>${mi?fmt(d,d<10?1:0)+' days':'—'}</td></tr>`
+ }).join('');
+ $('scaleNote').textContent=`1 pixel of the full map = ${fmt(mpp(),3)} miles, about ${fmt(1/mpp(),2)} pixels per mile. East to west the mainland is about ${fmt(2350*mpp(),-0)} miles.`;
+}
+function update(){drawOverlay();panel()}
+
+function setMode(m){
+ mode=m;$('bMeasure').setAttribute('aria-pressed',m==='measure');$('bPan').setAttribute('aria-pressed',m==='pan');
+ view.classList.toggle('pan',m==='pan');
+ $('hint').textContent=m==='pan'?'Drag to move the map. Scroll or pinch to zoom.':'Press and drag from a point to draw a radius';
+}
+
+view.addEventListener('pointerdown',ev=>{
+ view.setPointerCapture(ev.pointerId);
+ pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+ if(pts.size===2){
+  // two fingers: pinch and pan, drop any measuring in progress
+  if(drag&&drag.kind==='new'&&drag.fresh)circ=drag.prev;
+  drag=null;startPinch();update();return;
+ }
+ if(pts.size>2)return;
+ const r=view.getBoundingClientRect(),sx=ev.clientX-r.left,sy=ev.clientY-r.top;
+ const panBtn=ev.button===1||ev.button===2||spaceDown||mode==='pan';
+ if(panBtn){drag={kind:'pan',sx,sy,tx,ty};view.classList.add('panning');return}
+ if(circ){
+  const c=toScr(circ.x,circ.y),e=toScr(circ.ex,circ.ey);
+  if(Math.hypot(sx-e.x,sy-e.y)<24){drag={kind:'edge'};return}
+  if(Math.hypot(sx-c.x,sy-c.y)<22){const p=toImg(ev.clientX,ev.clientY);drag={kind:'move',ox:p.x-circ.x,oy:p.y-circ.y};return}
+ }
+ const p=toImg(ev.clientX,ev.clientY);
+ drag={kind:'new',fresh:true,prev:circ};
+ circ={x:p.x,y:p.y,ex:p.x,ey:p.y};update();
+});
+view.addEventListener('pointermove',ev=>{
+ if(!pts.has(ev.pointerId))return;
+ pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+ if(pinch){movePinch();return}
+ if(!drag)return;
+ const r=view.getBoundingClientRect(),sx=ev.clientX-r.left,sy=ev.clientY-r.top;
+ if(drag.kind==='pan'){tx=drag.tx+sx-drag.sx;ty=drag.ty+sy-drag.sy;apply();return}
+ const p=toImg(ev.clientX,ev.clientY);
+ if(drag.kind==='move'){const dx=circ.ex-circ.x,dy=circ.ey-circ.y;circ.x=p.x-drag.ox;circ.y=p.y-drag.oy;circ.ex=circ.x+dx;circ.ey=circ.y+dy}
+ else{circ.ex=p.x;circ.ey=p.y;drag.fresh=false}
+ update();
+});
+function endPtr(ev){
+ pts.delete(ev.pointerId);
+ if(pinch&&pts.size<2)pinch=null;
+ if(pts.size===0){
+  if(drag&&drag.kind==='new'&&drag.fresh)circ=drag.prev; // a tap without dragging keeps the old circle
+  drag=null;view.classList.remove('panning');update();
+ }
+}
+view.addEventListener('pointerup',endPtr);view.addEventListener('pointercancel',endPtr);
+view.addEventListener('contextmenu',e=>e.preventDefault());
+function startPinch(){
+ const [a,b]=[...pts.values()],r=view.getBoundingClientRect();
+ pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2-r.left,my:(a.y+b.y)/2-r.top,s,tx,ty};
+}
+function movePinch(){
+ const [a,b]=[...pts.values()],r=view.getBoundingClientRect();
+ const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+ const ns=Math.min(4,Math.max(0.05,pinch.s*d/pinch.d)),f=ns/pinch.s;
+ s=ns;tx=mx-(pinch.mx-pinch.tx)*f;ty=my-(pinch.my-pinch.ty)*f;apply();
+}
+view.addEventListener('wheel',ev=>{
+ ev.preventDefault();const r=view.getBoundingClientRect();
+ zoomAt(Math.exp(-ev.deltaY*(ev.ctrlKey?0.01:0.0015)),ev.clientX-r.left,ev.clientY-r.top);
+},{passive:false});
+
+let spaceDown=false;
+addEventListener('keydown',e=>{
+ if(e.target===spanIn)return;
+ if(e.code==='Space'){spaceDown=true;view.classList.add('pan');e.preventDefault()}
+ else if(e.key==='+'||e.key==='=')zoomCenter(1.25);
+ else if(e.key==='-')zoomCenter(0.8);
+ else if(e.key==='Escape'){circ=null;update()}
+});
+addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;view.classList.toggle('pan',mode==='pan')}});
+
+$('bMeasure').onclick=()=>setMode('measure');
+$('bPan').onclick=()=>setMode('pan');
+$('bIn').onclick=()=>zoomCenter(1.3);
+$('bOut').onclick=()=>zoomCenter(1/1.3);
+$('bFit').onclick=fit;
+$('bClear').onclick=()=>{circ=null;update()};
+spanIn.addEventListener('input',()=>{
+ const v=+spanIn.value;if(v>=50){spanMi=v;try{localStorage.setItem('etharis-span',v)}catch(e){};update();drawScale()}
+});
+
+const ro=new ResizeObserver(()=>{if(!ro.done){ro.done=1;fit()}else apply()});ro.observe(view);
+panel();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

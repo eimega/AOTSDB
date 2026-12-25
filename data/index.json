@@ -188,5 +188,12 @@
     "tags": ["grim hollow", "etharis", "setting", "lore", "dark fantasy"],
     "description": "The Etharis setting book, on the D&D Beyond store.",
     "url": "https://marketplace.dndbeyond.com/root/DBZSJI3GV"
+  },
+  {
+    "title": "Etharis distance tool",
+    "type": "tool",
+    "tags": ["map", "distance", "miles", "travel", "travel time", "pace", "radius", "scale", "etharis"],
+    "description": "Drag a radius on the Etharis map to see miles and travel days.",
+    "url": "https://ledger-r7k2.eimega.com/distance/"
   }
 ]
